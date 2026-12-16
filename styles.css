@@ -67,7 +67,7 @@ body {
   font-size: 15px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip; /* clip, not hidden: hidden would make body a scroll box and break position: sticky */
 }
 /* No text selection (mouse drag or long press) or iOS callout menu */
 body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

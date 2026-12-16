@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en-US" class="promo-off">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connect · Priyanka Sharma (lassiecoder)</title>
+    <meta
+      name="description"
+      content="All of Priyanka Sharma's (lassiecoder) links in one place: GitHub, LinkedIn, Medium, X, Instagram, YouTube, the e-book and how to get in touch."
+    />
+    <link rel="canonical" href="https://lassiecoder.com/connect" />
+    <meta name="author" content="Priyanka Sharma" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="lassiecoder" />
+    <meta property="og:url" content="https://lassiecoder.com/connect" />
+    <meta
+      property="og:title"
+      content="Connect with Priyanka Sharma (lassiecoder)"
+    />
+    <meta
+      property="og:description"
+      content="Every place to find me: code, writing, talks, the e-book, and how to reach me."
+    />
+    <meta
+      property="og:image"
+      content="https://lassiecoder.com/assets/og-image.png?v=2"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@lassiecoder" />
+    <meta name="twitter:creator" content="@lassiecoder" />
+    <meta
+      name="twitter:title"
+      content="Connect with Priyanka Sharma (lassiecoder)"
+    />
+    <meta
+      name="twitter:description"
+      content="Every place to find me: code, writing, talks, the e-book, and how to reach me."
+    />
+    <meta
+      name="twitter:image"
+      content="https://lassiecoder.com/assets/og-image.png?v=2"
+    />
+
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Same theme as the portfolio: saved choice, else the OS preference, applied before first paint
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (t !== "light" && t !== "dark")
+          t = matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/portrait-640.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;800&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript
+      ><link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;800&display=swap"
+    /></noscript>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/connect/connect.css" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="/assets/icon-48.png"
+      sizes="48x48"
+      type="image/png"
+    />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body class="connect-page">
+    <!-- Ambient background: dot grid lit around the pointer, plus slow drifting orbs -->
+    <div class="bg" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+    </div>
+
+    <!-- ============ TOP BAR ============ -->
+    <header class="c-top">
+      <a href="/" class="pill c-back"
+        ><span class="c-back-arrow">←</span> Portfolio</a
+      >
+      <div class="c-top-actions">
+        <button
+          class="pill c-share"
+          id="shareBtn"
+          type="button"
+          aria-label="Share this page"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"
+            />
+          </svg>
+          <span>Share</span>
+        </button>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Switch to dark theme"
+          aria-pressed="false"
+        >
+          <span class="tt-stars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="tt-knob" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <mask id="ttMoon">
+                <rect x="-6" y="-6" width="36" height="36" fill="#fff" />
+                <circle
+                  class="tt-mask"
+                  cx="16.5"
+                  cy="7.5"
+                  r="5.2"
+                  fill="#000"
+                />
+              </mask>
+              <circle
+                class="tt-core"
+                cx="12"
+                cy="12"
+                r="4.6"
+                mask="url(#ttMoon)"
+              />
+              <g class="tt-rays">
+                <line x1="12" y1="1.5" x2="12" y2="3.6" />
+                <line x1="12" y1="20.4" x2="12" y2="22.5" />
+                <line x1="1.5" y1="12" x2="3.6" y2="12" />
+                <line x1="20.4" y1="12" x2="22.5" y2="12" />
+                <line x1="4.6" y1="4.6" x2="6.1" y2="6.1" />
+                <line x1="17.9" y1="17.9" x2="19.4" y2="19.4" />
+                <line x1="4.6" y1="19.4" x2="6.1" y2="17.9" />
+                <line x1="17.9" y1="6.1" x2="19.4" y2="4.6" />
+              </g>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <main class="c-main">
+      <span class="c-ghost" aria-hidden="true">CONNECT</span>
+
+      <!-- ============ PROFILE ============ -->
+      <section class="c-profile" aria-label="Profile">
+        <div class="c-avatar" style="--i: 0">
+          <svg class="c-ring" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <!-- Circle just outside the ring, starting at the top and running clockwise -->
+              <path id="orbitPath" d="M50,-9 a59,59 0 1,1 0,118 a59,59 0 1,1 0,-118" />
+            </defs>
+            <circle cx="50" cy="50" r="48" pathLength="100" />
+            <!-- The words ride the same SVG as the ring, so they turn with it -->
+            <text class="c-orbit">
+              <textPath href="#orbitPath" textLength="370" lengthAdjust="spacing">REACT ✦ REACT NATIVE ✦ NEXT.JS ✦ VUE ✦ ASTRO ✦ TYPESCRIPT ✦&#160;</textPath>
+            </text>
+          </svg>
+          <div class="c-photo">
+            <img
+              src="/assets/portrait-640.webp"
+              alt="Priyanka Sharma (lassiecoder)"
+              width="640"
+              height="640"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <span class="c-live" aria-hidden="true"
+            ><span class="dot"></span
+          ></span>
+        </div>
+
+        <h1 class="c-name" aria-label="Priyanka Sharma">
+          <span class="outline" data-split>PRIYANKA</span>
+          <span class="solid" data-split>SHARMA</span>
+        </h1>
+
+        <p class="c-handle c-in" style="--i: 3">
+          @lassiecoder <span class="c-sep">·</span>
+          <span class="c-type" id="typer" aria-live="off"
+            >SDE2 · Mobile &amp; Web</span
+          ><span class="c-caret" aria-hidden="true"></span>
+        </p>
+
+        <!-- <p class="c-bio c-in" style="--i: 4">
+          I build mobile and web apps with <strong>React Native</strong>, <strong>React</strong> and
+          <strong>Next.js</strong>. Currently at <strong>Zataverse</strong>.
+        </p> -->
+
+        <div class="c-meta c-in" style="--i: 5">
+          <span class="pill c-clock">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"
+              />
+              <circle cx="12" cy="9.5" r="2.5" />
+            </svg>
+            Bangalore · <time id="clock">--:--</time> IST
+          </span>
+        </div>
+      </section>
+
+      <!-- ============ FEATURED ============ -->
+      <section class="c-featured" aria-label="Featured">
+        <a
+          class="c-feat c-ebook c-in"
+          style="--i: 6"
+          href="https://code.lassiecoder.com"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="c-book" aria-hidden="true">
+            <span class="c-book-cover"
+              ><small>E-BOOK</small><b>AI + Gemini</b
+              ><em>for Web Developers</em></span
+            >
+          </span>
+          <span class="c-feat-text">
+            <span class="c-tag">New · E-book</span>
+            <b>AI + Gemini for Web Developers</b>
+            <span
+              >A beginner's practical guide to building AI-powered web
+              apps</span
+            >
+          </span>
+          <span class="c-feat-go" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="c-duo">
+          <a
+            class="c-feat c-tile c-in"
+            style="--i: 7"
+            href="https://forms.gle/MLcypaSbFCefBdza7"
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="c-tile-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+            </span>
+            <b>Let's collaborate</b>
+            <span>Tell me about your project</span>
+            <span class="c-feat-go" aria-hidden="true">↗</span>
+          </a>
+          <button
+            class="c-feat c-tile c-in"
+            style="--i: 8"
+            type="button"
+            id="copyEmail"
+            data-email="lassiecoder@gmail.com"
+          >
+            <span class="c-tile-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+            </span>
+            <b>Email me</b>
+            <span class="c-mail">lassiecoder@gmail.com</span>
+            <span class="c-feat-go c-copy-ico" aria-hidden="true">⧉</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ LINKS ============ -->
+      <section aria-label="Links">
+        <p class="c-label c-in" style="--i: 9">// elsewhere</p>
+        <ul class="c-links">
+          <li class="c-in" style="--i: 10">
+            <a
+              class="lk"
+              href="https://github.com/lassiecoder"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="lk-ico"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"
+                  /></svg
+              ></span>
+              <span class="lk-text"
+                ><b>GitHub</b
+                ><small>Code, open source &amp; side projects</small></span
+              >
+              <span class="lk-go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="c-in" style="--i: 11">
+            <a
+              class="lk"
+              href="https://www.linkedin.com/in/priyanka-s-b79401142/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="lk-ico"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"
+                  /></svg
+              ></span>
+              <span class="lk-text"
+                ><b>LinkedIn</b><small>Work history &amp; updates</small></span
+              >
+              <span class="lk-go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="c-in" style="--i: 12">
+            <a
+              class="lk"
+              href="https://medium.com/@lassiecoder"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="lk-ico"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"
+                  /></svg
+              ></span>
+              <span class="lk-text"
+                ><b>Medium</b><small>Articles &amp; write-ups</small></span
+              >
+              <span class="lk-go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="c-in" style="--i: 13">
+            <a
+              class="lk"
+              href="https://x.com/lassiecoder"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="lk-ico"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41Z"
+                  /></svg
+              ></span>
+              <span class="lk-text"
+                ><b>X</b><small>Thoughts, threads &amp; events</small></span
+              >
+              <span class="lk-go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="c-in" style="--i: 14">
+            <a
+              class="lk"
+              href="https://www.instagram.com/lassiecoder"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="lk-ico"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"
+                  /></svg
+              ></span>
+              <span class="lk-text"
+                ><b>Instagram</b><small>Behind the scenes</small></span
+              >
+              <span class="lk-go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="c-in" style="--i: 15">
+            <a
+              class="lk"
+              href="https://www.youtube.com/@lassiecoder/shorts"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="lk-ico"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"
+                  /></svg
+              ></span>
+              <span class="lk-text"
+                ><b>YouTube</b><small>Shorts on dev &amp; tooling</small></span
+              >
+              <span class="lk-go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="c-in" style="--i: 16">
+            <a
+              class="lk"
+              href="https://www.npmjs.com/package/lassiecoder"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="lk-ico"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M0 7.33v8h6.67v1.34H12v-1.34h12v-8H0Zm6.67 6.67H5.33v-4H4v4H1.33V8.67h5.34V14Zm4 0v1.33H8V8.67h5.33V14h-2.66Zm12 0h-1.34v-4H20v4h-1.33v-4h-1.34v4h-2.66V8.67h8V14Zm-12-4H12v2.67h-1.33V10Z"
+                  /></svg
+              ></span>
+              <span class="lk-text"
+                ><b>npm</b
+                ><small
+                  ><code>npx lassiecoder</code> · my card in the terminal</small
+                ></span
+              >
+              <span class="lk-go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="c-in" style="--i: 17">
+            <a class="lk" href="/">
+              <span class="lk-ico lk-ps" aria-hidden="true">PS</span>
+              <span class="lk-text"
+                ><b>Portfolio</b
+                ><small>Work, experience &amp; open source</small></span
+              >
+              <span class="lk-go" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="c-marquee" aria-hidden="true">
+      <div class="c-track">
+        <span>REACT NATIVE</span><span>REACT</span><span>NEXT.JS</span
+        ><span>VUE</span><span>ASTRO</span><span>TYPESCRIPT</span
+        ><span>OPEN SOURCE</span><span>LET'S BUILD SOMETHING GREAT</span>
+        <span>REACT NATIVE</span><span>REACT</span><span>NEXT.JS</span
+        ><span>VUE</span><span>ASTRO</span><span>TYPESCRIPT</span
+        ><span>OPEN SOURCE</span><span>LET'S BUILD SOMETHING GREAT</span>
+      </div>
+    </div>
+
+    <footer class="c-foot">
+      <p>
+        © <span id="year"></span> Priyanka Sharma ·
+        <a href="/">lassiecoder.com</a>
+      </p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="insp" aria-hidden="true">
+      <div class="insp-blend">
+        <div class="insp-box"></div>
+        <div class="insp-cross"></div>
+      </div>
+      <div class="insp-label"></div>
+    </div>
+    <script src="/connect/connect.js"></script>
+    <script type="module" src="/analytics.js"></script>
+  </body>
+</html>

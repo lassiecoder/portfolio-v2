@@ -117,18 +117,6 @@ window.EVENTS = [
   /* ---------------- Attending ---------------- */
   {
     type: "attending",
-    date: "2026-02",
-    title: "Aikyam by Marmeto",
-    event: "Marmeto",
-    place: "Bengaluru",
-    text: "A step outside tech-only spaces: a cross-functional meetup that reminded me why conversations beyond engineering matter.",
-    images: [
-      { src: "/assets/events/aikyam-1.webp", alt: "Group photo at an evening meetup under string lights" },
-    ],
-    links: [{ label: "Post", href: "https://www.linkedin.com/feed/update/urn:li:activity:7424651669029670914/" }],
-  },
-  {
-    type: "attending",
     date: "2025-07-23",
     title: "Google I/O Connect Bangalore",
     event: "Google",

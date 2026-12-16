@@ -1077,13 +1077,12 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
     label = $(".insp-label", insp);
   const TARGETS = "a, button, [role=button], .acc-head, label, select";
   // Innermost wins: a link inside a Beyond Code card (incl. the Publication card's "View" label),
-  // a Community card's post links, then the Community card itself (its title link is stretched over it),
   // then any normal interactive element, then a Beyond Code card itself.
-  // The "Open to New Opportunities" status pill and the e-book bar opt out entirely.
+  // The e-book bar opts out entirely.
   const resolve = (el) =>
-    el?.closest?.(".pill.status, .promo") ? null :
-    el?.closest?.(".b-card .link-arrow, .ebook-cta, .xp-li, .ev-posts a") ||
-    el?.closest?.(".xp-head, .ev") ||
+    el?.closest?.(".promo") ? null :
+    el?.closest?.(".b-card .link-arrow, .ebook-cta, .xp-li") ||
+    el?.closest?.(".xp-head") ||
     el?.closest?.(TARGETS) ||
     el?.closest?.(".b-card") ||
     null;

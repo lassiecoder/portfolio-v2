@@ -139,8 +139,8 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.02em; }
 }
 .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
 
-.nav-actions { display: flex; align-items: center; gap: 10px; }
-.status .short { display: none; }
+.nav-links { padding-left: 14px; }
+.nav-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 
 /* ========== Theme toggle ========== */
 .theme-toggle {
@@ -608,7 +608,6 @@ a.b-card:hover .ebook-cta .arrow { transform: translate(2px, -2px) rotate(45deg)
 body.viewing #home { display: none; }
 .detail { padding: 96px var(--gutter) 40px; max-width: 1240px; margin: 0 auto; min-height: 60vh; }
 .detail[hidden] { display: none; }
-.detail-top .status { display: none; }
 .detail-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .detail .back { cursor: pointer; transition: transform .4s var(--ease); }
 .detail .back:hover { transform: translateX(-4px); }
@@ -967,8 +966,6 @@ body { padding-top: var(--promo-h); }
 }
 @media (max-width: 640px) {
   body { font-size: 14px; }
-  .nav .status { font-size: 11px; padding: 6px 11px; }
-  .nav .status .full { display: none; } .nav .status .short { display: inline; }
   .theme-toggle { width: 58px; height: 32px; } .tt-knob { width: 24px; height: 24px; }
   :root[data-theme="dark"] .tt-knob { transform: translateX(26px) rotate(-360deg); }
   .work-bar { justify-content: center; }

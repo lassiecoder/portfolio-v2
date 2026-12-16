@@ -1,0 +1,208 @@
+/* ==========================================================
+   Talks & events timeline (events/timeline.js), shown in the portfolio's #/talks view.
+   Everything is scoped under .tl so it can't clash with the portfolio's own .card / .shots styles.
+   Tokens (--paper, --ink, --ease…) come from /styles.css.
+   ========================================================== */
+:root { --speak: #059669; --host: #d97706; --attend: var(--muted); --asphalt: #1c1c1e; --road: var(--paper); --road-edge: color-mix(in srgb, var(--ink) 12%, transparent); }
+:root[data-theme="dark"] { --speak: #6ee7b7; --host: #fbbf24; --asphalt: #34343a; --road: #18181a; --road-edge: rgba(255,255,255,.07); }
+
+.tl { position: relative; margin-top: 50px; }
+
+/* ---------- Filters: a dark pill slides under the active one ---------- */
+.tl-head { display: flex; justify-content: flex-end; margin-bottom: 40px; position: relative; z-index: 5; }
+.tl-filters { position: relative; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--paper); box-shadow: var(--shadow-sm); }
+.tl-filters button {
+  position: relative; z-index: 1; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted);
+  transition: color .4s var(--ease);
+}
+.tl-filters button sup { font-family: var(--mono); font-size: 9.5px; margin-left: 3px; }
+.tl-filters button:hover { color: var(--ink); }
+.tl-filters button[aria-pressed="true"] { color: var(--on-ink); }
+.tl-filter-pill {
+  position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px; background: var(--ink);
+  transition: transform .55s cubic-bezier(.34, 1.3, .64, 1), width .55s cubic-bezier(.34, 1.3, .64, 1);
+}
+
+/* ---------- Badges ---------- */
+.tl .tbadge {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--paper); box-shadow: var(--shadow-sm); color: var(--ink);
+}
+.tl .tbadge i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.tl .tbadge.speaking { --c: var(--speak); }
+.tl .tbadge.speaking i { box-shadow: 0 0 10px var(--speak); animation: twinkle 1.8s ease-in-out infinite; }
+.tl .tbadge.hosting { --c: var(--host); }
+.tl .tbadge.attending { --c: var(--attend); }
+
+/* ---------- The road (SVG built in timeline.js) ---------- */
+.tl-years { position: relative; }
+.tl .road { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; overflow: visible; pointer-events: none; }
+.tl .road path { fill: none; stroke-linecap: round; }
+.tl .road-edge { stroke: var(--road-edge); stroke-width: 34; }
+.tl .road-base { stroke: var(--road); stroke-width: 28; }
+.tl .road-fill { stroke: var(--asphalt); stroke-width: 28; }
+/* Lane markings drift along like traffic */
+.tl .road-lane { stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: 2.5; stroke-dasharray: 12 14; animation: tl-lane 1.6s linear infinite; }
+.tl .road-lane-done { stroke: rgba(255,255,255,.85); }
+@keyframes tl-lane { to { stroke-dashoffset: -26; } }
+/* Pins where the road meets a card, with a dashed spur across to it */
+.tl .pin line { stroke: var(--road-edge); stroke-width: 2; stroke-dasharray: 3 5; transition: opacity .5s var(--ease) .1s; }
+.tl .pin circle {
+  fill: var(--paper); stroke: var(--c, var(--muted)); stroke-width: 3.5;
+  transform-box: fill-box; transform-origin: center; transition: transform .6s cubic-bezier(.34, 1.56, .64, 1) .2s;
+}
+.tl .pin.speaking { --c: var(--speak); } .tl .pin.hosting { --c: var(--host); } .tl .pin.attending { --c: var(--ink); }
+.tl .pin:not(.in) circle { transform: scale(0); }
+.tl .pin:not(.in) line { opacity: 0; }
+/* The marker riding the road */
+.tl .car-dot { fill: var(--ping); stroke: var(--paper); stroke-width: 3; }
+.tl .car-ring { fill: color-mix(in srgb, var(--ping) 30%, transparent); transform-box: fill-box; transform-origin: center; animation: tl-car 1.8s ease-out infinite; }
+@keyframes tl-car { 0% { transform: scale(.5); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+.tl .road-car { transition: opacity .4s; }
+.tl .road-car.parked { opacity: 0; }
+
+/* ---------- Years ---------- */
+.tl .year { position: relative; }
+.tl .year[hidden] { display: none; }
+.tl .year-label {
+  position: sticky; top: calc(84px + var(--promo-h, 0px)); z-index: 4; display: flex; justify-content: center; margin: 0 0 34px; pointer-events: none;
+}
+.tl .year-label span {
+  padding: 6px 16px; border-radius: 999px; background: var(--ink); color: var(--on-ink);
+  font-family: var(--mono); font-size: 13px; font-weight: 500; box-shadow: var(--shadow-sm);
+  transition: transform .6s cubic-bezier(.34, 1.56, .64, 1), opacity .6s;
+}
+.tl .year:not(.in) .year-label span { transform: scale(.4); opacity: 0; }
+.tl .year-ghost {
+  position: absolute; top: 40px; z-index: -1; font-size: clamp(90px, 14vw, 200px); font-weight: 800; letter-spacing: -.04em; line-height: 1;
+  color: var(--ghost); pointer-events: none; will-change: transform;
+}
+.tl .year:nth-of-type(odd) .year-ghost { right: 0; }
+.tl .year:nth-of-type(even) .year-ghost { left: 0; }
+
+/* ---------- Cards: either side of the road, each tucked up beside the previous so the road weaves between ---------- */
+.tl .items { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0 0 60px; }
+.tl .item { position: relative; width: 38%; margin-top: 36px; }
+.tl .item.right { margin-left: auto; }
+.tl .item:not(.hide) ~ .item:not(.hide) { margin-top: -110px; }
+.tl .item.hide { display: none; }
+/* Cards fly in from their own side */
+.tl .item .card-e { transition: opacity .9s var(--ease), transform 1s var(--ease), filter .9s var(--ease), box-shadow .6s var(--ease); }
+.tl .item.left:not(.in) .card-e { opacity: 0; transform: translateX(-60px) rotate(-2deg); filter: blur(8px); }
+.tl .item.right:not(.in) .card-e { opacity: 0; transform: translateX(60px) rotate(2deg); filter: blur(8px); }
+
+.tl .card-e {
+  --rx: 0deg; --ry: 0deg;
+  position: relative; background: var(--paper); border-radius: var(--radius); padding: 8px 8px 18px; box-shadow: var(--shadow-card);
+}
+.tl .item.in .card-e { transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); }
+.tl .item.in .card-e:hover { box-shadow: var(--shadow-lift); }
+.tl .card-e::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--ink) 7%, transparent), transparent 70%);
+  transition: opacity .4s;
+}
+.tl .card-e:hover::after { opacity: 1; }
+.tl .item.speaking .card-e { box-shadow: var(--shadow-card), inset 0 0 0 1.5px color-mix(in srgb, var(--speak) 45%, transparent); }
+
+/* Photos: black and white until hovered; several cross-fade while on screen */
+.tl .shots {
+  position: relative; display: block; width: 100%; aspect-ratio: 2 / 1; border-radius: 12px; overflow: hidden;
+  background: var(--line); cursor: zoom-in; padding: 0; border: 0;
+}
+.tl .shots img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center);
+  filter: grayscale(1); transform: scale(1.06) translateY(var(--par, 0px));
+  transition: filter .7s var(--ease), transform .9s var(--ease), opacity .8s var(--ease);
+}
+.tl .card-e:hover .shots img.on { filter: none; transform: scale(1.1) translateY(var(--par, 0px)); }
+@media (hover: none) { .tl .shots img { filter: none; } }
+.tl .shots img:not(.on) { opacity: 0; }
+.tl .shots .count {
+  position: absolute; right: 10px; bottom: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 999px; background: rgba(17,17,17,.78); color: #fff; font-family: var(--mono); font-size: 11px;
+  backdrop-filter: blur(6px);
+}
+.tl .shots .count svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+.tl .shots .dots { position: absolute; left: 12px; bottom: 14px; z-index: 2; display: flex; gap: 5px; }
+.tl .shots .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.45); transition: background .3s, width .4s var(--ease); }
+.tl .shots .dots i.on { background: #fff; width: 16px; border-radius: 4px; }
+.tl .shots .zoom {
+  position: absolute; left: 50%; top: 50%; z-index: 2; width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; background: #fff; color: #111; font-size: 17px;
+  transform: translate(-50%, -50%) scale(.4); opacity: 0; transition: .5s var(--ease);
+}
+.tl .card-e:hover .shots .zoom { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+
+.tl .card-body { padding: 14px 8px 0; display: grid; gap: 8px; }
+.tl .card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.tl .card-top time { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.tl .card-e h3 { font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; text-wrap: pretty; }
+.tl .card-e .where { font-size: 13px; color: var(--muted); font-weight: 600; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.tl .card-e .where span + span::before { content: "·"; margin-right: 10px; }
+.tl .card-e p { margin: 0; color: var(--ink-2); font-size: 14px; }
+.tl .card-e ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 13px; color: var(--ink-2); }
+.tl .card-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tl .card-links a {
+  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--ink-2);
+  transition: background .3s, color .3s, border-color .3s, transform .4s var(--ease);
+}
+.tl .card-links a::after { content: " ↗"; }
+.tl .card-links a:hover { background: var(--ink); border-color: var(--ink); color: var(--on-ink); transform: translateY(-2px); }
+.tl-empty { text-align: center; color: var(--muted); padding: 40px 0 80px; font-family: var(--mono); font-size: 13px; }
+
+/* ---------- Lightbox ---------- */
+.lb {
+  position: fixed; inset: 0; z-index: 90; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
+  padding: 24px; background: rgba(8,8,9,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  animation: lb-in .4s var(--ease);
+}
+.lb[hidden] { display: none; }
+@keyframes lb-in { from { opacity: 0; } }
+.lb-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0; }
+.lb-fig img {
+  max-width: 100%; max-height: calc(100svh - 160px); border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  animation: lb-img .55s var(--ease);
+}
+@keyframes lb-img { from { opacity: 0; transform: scale(.92) translateY(14px); filter: blur(8px); } }
+.lb-fig figcaption { text-align: center; color: #ddd; display: grid; gap: 2px; max-width: 640px; }
+.lb-fig figcaption b { color: #fff; font-size: 15px; }
+.lb-fig figcaption span { font-size: 13px; color: #a3a3a3; }
+.lb-fig figcaption small { font-family: var(--mono); font-size: 11px; color: #777; }
+.lb-nav, .lb-close {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 18px;
+  background: rgba(255,255,255,.08); transition: background .3s, transform .4s var(--ease);
+}
+.lb-nav:hover { background: rgba(255,255,255,.18); }
+.lb-prev:hover { transform: translateX(-3px); }
+.lb-next:hover { transform: translateX(3px); }
+.lb-nav[disabled] { opacity: 0; pointer-events: none; }
+.lb-close { position: absolute; top: 18px; right: 18px; }
+.lb-close:hover { transform: rotate(90deg); background: rgba(255,255,255,.18); }
+.lb-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+body.lb-open { overflow: hidden; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  /* One column beside a road that wiggles down the left */
+  .tl .item, .tl .item.right { width: auto; margin-left: 58px; }
+  .tl .item:not(.hide) ~ .item:not(.hide) { margin-top: 28px; }
+  .tl .road-edge { stroke-width: 22; } .tl .road-base, .tl .road-fill { stroke-width: 18; }
+  .tl .item.left:not(.in) .card-e, .tl .item.right:not(.in) .card-e { transform: translateX(40px) rotate(1deg); }
+  .tl .year-label { justify-content: flex-start; margin-left: -8px; }
+  .tl .year-ghost { right: 0 !important; left: auto !important; }
+}
+@media (max-width: 640px) {
+  .tl-head { justify-content: flex-start; }
+  .tl-filters { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .tl-filters button { white-space: nowrap; padding: 7px 11px; font-size: 12.5px; }
+  .lb { grid-template-columns: 1fr; padding: 70px 12px 24px; }
+  .lb-nav { position: absolute; bottom: 20px; }
+  .lb-prev { left: calc(50% - 60px); } .lb-next { right: calc(50% - 60px); }
+  .lb-fig img { max-height: calc(100svh - 230px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl .item .card-e { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .tl .road-lane { animation: none; }
+}

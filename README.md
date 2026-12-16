@@ -60,11 +60,13 @@ The *AI + Gemini for Web Developers* e-book, a talk at Microsoft Bangalore, and 
 
 ![Beyond code](docs/screenshots/beyond-code.webp)
 
-### Community
+### Talks & events
 
-19 events, meetups and milestones, newest first, each linking to its LinkedIn or X post. Photos are black and white until a card is hovered. The grid opens with two rows behind "Show all posts", and becomes a swipeable row on phones.
+Four events (the ones marked `home: true` in `events/data.js`), staggered along an asphalt road that draws itself in and weaves between the cards. "See all talks & events" opens `#/talks`, a view like the open source list: every talk, MC/hosting gig and event attended on a winding road timeline grouped by year, with filters and a photo viewer. On phones the home row becomes a swipeable row.
 
-![Community](docs/screenshots/community.webp)
+### `/connect`
+
+A standalone link-in-bio page with every profile, the e-book, the collaboration form and email, sharing the portfolio's theme, toggle and cursor. (`/events` redirects to `#/talks`.)
 
 ### Contact
 
@@ -87,7 +89,9 @@ The *AI + Gemini for Web Developers* e-book, a talk at Microsoft Bangalore, and 
 ```
 index.html            Page markup: hero, stats, section shells, e-book bar, contact, footer
 styles.css            All styles: tokens, light/dark themes, sections, responsive rules
-main.js               Content data and rendering: PROJECTS, EXPERTISE, EXPERIENCE, COMMUNITY; interactions
+main.js               Content data and rendering: PROJECTS, EXPERTISE, EXPERIENCE; interactions
+events/               data.js (the event list) and timeline.js/.css (the #/talks timeline); /events redirects to #/talks
+connect/              /connect link-in-bio page
 analytics.js          Firebase + PostHog loader and event tracking
 scripts/
   build-config.mjs    Writes firebase-config.js and posthog-config.js from environment variables
@@ -121,7 +125,7 @@ Most content is data at the top of `main.js`:
 | Projects and project pages | `PROJECTS` |
 | Expertise accordion | `EXPERTISE` |
 | Experience rows | `EXPERIENCE` |
-| Community cards | `COMMUNITY` (photos in `assets/community-*.webp`) |
+| Talks & events (home section and `#/talks`) | `events/data.js` (photos in `assets/events/`; the template is at the top of the file) |
 | Open source | Nothing to edit: new PRs appear on their own. Hide a repo with `OSS_HIDE` |
 
 The hero, stats, Beyond code and contact sections, the e-book bar, and the SEO metadata are in `index.html`.

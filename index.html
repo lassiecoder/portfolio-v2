@@ -202,6 +202,7 @@
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;800&display=swap"
     /></noscript>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="events/timeline.css" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="assets/icon-48.png" sizes="48x48" type="image/png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -251,7 +252,7 @@
         <a href="#work">Work <sup>[09]</sup></a>
         <a href="#experience">Experience <sup>[6y+]</sup></a>
         <a href="#expertise">Expertise <sup>[05]</sup></a>
-        <a href="#community">Community <sup>[19]</sup></a>
+        <a href="#talks">Talks &amp; Events <sup id="talksCount"></sup></a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
@@ -622,33 +623,19 @@
           </div>
         </section>
 
-        <!-- ============ COMMUNITY ============ -->
-        <section class="section community" id="community">
-          <div class="section-head reveal">
-            <span class="ghost" data-parallax>COMMUNITY</span>
-            <h2>/COMMUNITY</h2>
+        <!-- ============ TALKS & EVENTS ============ -->
+        <!-- Events marked home: true in events/data.js (the same data as #/talks), along a road -->
+        <section class="section talks" id="talks">
+          <div class="section-head row reveal">
+            <span class="ghost" data-parallax>ON STAGE</span>
+            <h2>/TALKS &amp; EVENTS</h2>
+            <p class="muted" id="talksSub">Speaking, MC and community</p>
           </div>
-          <div class="community-intro reveal">
-            <h3>Connecting, Learning, and Growing Together</h3>
-            <p>
-              Insights and experiences from <strong>industry events</strong> and
-              <strong>meetups</strong>, where I share
-              <strong>key takeaways</strong>,
-              <strong>valuable connections</strong>, and moments that shaped my
-              professional journey.
-            </p>
-          </div>
-          <ul class="events" id="events"></ul>
-          <div class="events-more">
-            <button
-              class="btn btn-light"
-              id="eventsMore"
-              type="button"
-              aria-expanded="false"
-              aria-controls="events"
+          <div class="talks-track" id="talksTrack"></div>
+          <div class="talks-more">
+            <a class="btn btn-light" href="#/talks"
+              >See all talks &amp; events <span class="arrow">→</span></a
             >
-              Show all posts <span class="arrow">↓</span>
-            </button>
           </div>
         </section>
       </div>
@@ -732,6 +719,8 @@
       </div>
       <div class="insp-label"></div>
     </div>
+    <script src="events/data.js"></script>
+    <script src="events/timeline.js"></script>
     <script src="main.js"></script>
     <script type="module" src="analytics.js"></script>
   </body>

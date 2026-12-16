@@ -49,6 +49,12 @@ async function start() {
   const slugOf = () => location.hash.match(/^#\/work\/([\w-]+)/)?.[1];
   const prOf = () => location.hash.match(/^#\/open-source\/([\w.-]+\/[\w.-]+\/\d+)$/)?.[1] || ""; // "owner/repo/number"
   const projectView = (initial) => {
+    // Talks & events page: #/talks
+    if (location.hash === "#/talks") {
+      providers.forEach((p) => p.pageView("/talks", initial));
+      track("view_talks");
+      return;
+    }
     // Open source pages: #/open-source and #/open-source/<owner>/<repo>/<number>
     const oss = location.hash.match(/^#\/open-source(?:\/([\w.-]+\/[\w.-]+\/\d+))?$/);
     if (oss) {
@@ -77,7 +83,7 @@ async function start() {
       }),
     { threshold: 0.35 },
   );
-  document.querySelectorAll("#work, #open-source, #expertise, #experience, #beyond, #community, #contact, .stats").forEach((el) => io.observe(el));
+  document.querySelectorAll("#work, #open-source, #expertise, #experience, #beyond, #talks, #contact, .stats").forEach((el) => io.observe(el));
 
   /* ---------- Open source: GitHub failures, and whether people read a PR to the end ----------
      main.js reports each GitHub load ("loaded" / "error"); ones from before analytics started are replayed. */
@@ -105,7 +111,7 @@ async function start() {
   const CTA = "a[href], button, [role=button], [data-href]";
   const where = (el) =>
     el.closest("header") ? "nav" : el.closest("footer") ? "footer"
-    : el.closest("#detail") ? (location.hash.startsWith("#/open-source") ? "open_source_page" : "project_page") : el.closest("section, article")?.id || "page";
+    : el.closest("#detail") ? (location.hash.startsWith("#/open-source") ? "open_source_page" : location.hash === "#/talks" ? "talks_page" : "project_page") : el.closest("section, article")?.id || "page";
   const label = (el) =>
     (el.getAttribute("aria-label") || el.querySelector("h3, .full")?.textContent || el.textContent || "")
       .replace(/[↗→←]/g, "").replace(/\s+/g, " ").trim().slice(0, 80);

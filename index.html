@@ -202,6 +202,7 @@
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;800&display=swap"
     /></noscript>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="events/timeline.css" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="assets/icon-48.png" sizes="48x48" type="image/png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -218,7 +219,9 @@
       >
         <span class="promo-tag"
           ><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5a1.5 1.5 0 0 0 0 3H20" />
+            <path
+              d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5a1.5 1.5 0 0 0 0 3H20"
+            />
             <path d="M8 7h8M8 11h6" /></svg
           >E-book</span
         >
@@ -226,7 +229,9 @@
           ><b>AI + Gemini for Web Developers</b
           ><span class="promo-sub"> · A Beginner's Practical Guide</span></span
         >
-        <span class="promo-cta">Get the eBook <span class="arrow">↗</span></span>
+        <span class="promo-cta"
+          >Get the eBook <span class="arrow">↗</span></span
+        >
       </a>
       <button
         class="promo-close"
@@ -234,23 +239,20 @@
         type="button"
         aria-label="Dismiss e-book announcement"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
       </button>
     </aside>
 
     <!-- ============ NAV ============ -->
     <header class="nav" id="nav">
-      <a href="#top" class="pill status"
-        ><span class="dot"></span
-        ><span class="full">Open to New Opportunities</span
-        ><span class="short">Open to work</span></a
-      >
       <nav class="nav-links" aria-label="Primary">
         <a href="#open-source">Open Source <sup id="ossCount"></sup></a>
         <a href="#work">Work <sup>[09]</sup></a>
         <a href="#experience">Experience <sup>[6y+]</sup></a>
         <a href="#expertise">Expertise <sup>[05]</sup></a>
-        <a href="#community">Community <sup>[19]</sup></a>
+        <a href="#talks">Talks &amp; Events <sup id="talksCount"></sup></a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
@@ -449,7 +451,9 @@
           <div class="section-head row reveal">
             <span class="ghost" data-parallax>UPSTREAM</span>
             <h2>/OPEN SOURCE CONTRIBUTIONS</h2>
-            <p class="muted">Pull requests to projects I use · live from GitHub</p>
+            <p class="muted">
+              Merged pull requests to projects I use · live from GitHub
+            </p>
           </div>
           <ol class="pr-list" id="ossList" aria-live="polite"></ol>
           <div class="oss-more">
@@ -621,33 +625,19 @@
           </div>
         </section>
 
-        <!-- ============ COMMUNITY ============ -->
-        <section class="section community" id="community">
-          <div class="section-head reveal">
-            <span class="ghost" data-parallax>COMMUNITY</span>
-            <h2>/COMMUNITY</h2>
+        <!-- ============ TALKS & EVENTS ============ -->
+        <!-- Events marked home: true in events/data.js (the same data as #/talks), along a road -->
+        <section class="section talks" id="talks">
+          <div class="section-head row reveal">
+            <span class="ghost" data-parallax>ON STAGE</span>
+            <h2>/TALKS &amp; EVENTS</h2>
+            <p class="muted" id="talksSub">Speaking, MC and community</p>
           </div>
-          <div class="community-intro reveal">
-            <h3>Connecting, Learning, and Growing Together</h3>
-            <p>
-              Insights and experiences from <strong>industry events</strong> and
-              <strong>meetups</strong>, where I share
-              <strong>key takeaways</strong>,
-              <strong>valuable connections</strong>, and moments that shaped my
-              professional journey.
-            </p>
-          </div>
-          <ul class="events" id="events"></ul>
-          <div class="events-more">
-            <button
-              class="btn btn-light"
-              id="eventsMore"
-              type="button"
-              aria-expanded="false"
-              aria-controls="events"
+          <div class="talks-track" id="talksTrack"></div>
+          <div class="talks-more">
+            <a class="btn btn-light" href="#/talks"
+              >See all talks &amp; events <span class="arrow">→</span></a
             >
-              Show all posts <span class="arrow">↓</span>
-            </button>
           </div>
         </section>
       </div>
@@ -656,9 +646,6 @@
       <article class="detail" id="detail" hidden>
         <div class="detail-top">
           <a href="#work" class="pill back" id="backBtn">← Back</a>
-          <span class="pill status"
-            ><span class="dot"></span>Open to New Opportunities</span
-          >
         </div>
         <div class="detail-body" id="detailBody"></div>
       </article>
@@ -666,15 +653,12 @@
       <!-- ============ CONTACT ============ -->
       <section class="cta" id="contact">
         <div class="reveal">
-          <span class="pill status"
-            ><span class="dot"></span>Open to New Opportunities</span
-          >
           <h2>LET'S BUILD SOMETHING GREAT</h2>
-          <p>
+          <!-- <p>
             I'm an SDE2 open to new full-time roles on web and mobile teams. If
             you're hiring, or just want to talk React Native, release pipelines
             or AI, I'd love to hear from you.
-          </p>
+          </p> -->
           <div class="cta-actions">
             <a class="btn btn-dark" href="mailto:lassiecoder@gmail.com"
               >Contact Me <span class="arrow">↗</span></a
@@ -737,6 +721,8 @@
       </div>
       <div class="insp-label"></div>
     </div>
+    <script src="events/data.js"></script>
+    <script src="events/timeline.js"></script>
     <script src="main.js"></script>
     <script type="module" src="analytics.js"></script>
   </body>

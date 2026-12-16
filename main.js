@@ -786,31 +786,6 @@ const EXPERIENCE = [
   },
 ];
 
-// Community: one card per event or meetup post, newest first (by when the post went up).
-// img is the post's first photo, without the LinkedIn/X chrome; dates are when the post went up.
-const LI = "https://www.linkedin.com/";
-const COMMUNITY = [
-  { img: "rn-build-doctor", kind: "Launch", when: "Oct 2026", title: "Launched RN Build Doctor", where: "Open-source CLI for React Native build failures", on: "LinkedIn", href: LI + "posts/lassiecoder_reactnative-expo-mobiledevelopment-share-7516445295879049216-7X0b", alt: "Selfie at a desk with RN Build Doctor open on two monitors" },
-  { img: "shebuilds", kind: "Feature", when: "Mar 2026", title: "AWS She Builds Tech", where: "Featured by AWS UG for Women In Tech India", on: "LinkedIn", href: LI + "feed/update/urn:li:share:7435198991052652544/", alt: "AWS She Builds Tech: 30 Days of AWS Insights feature card with Priyanka's portrait" },
-  { img: "16", kind: "Reflection", when: "Nov 2025", title: "Growth isn't a straight line", where: "Five years into frontend development", on: "LinkedIn", href: LI + "feed/update/urn:li:activity:7398725414334058496", alt: "Selfie at a desk with an AWS Cloud Practitioner course on screen" },
-  { img: "17", kind: "Recognition", when: "Oct 2025", title: "AWS re:Invent 2025", where: "Selected for the All Builders Welcome Grant", on: "LinkedIn", href: LI + "feed/update/urn:li:activity:7387467149948362752", alt: "AWS re:Invent All Builders Welcome Grant acceptance email" },
-  { img: "15", pos: "center 24%", kind: "Publication", when: "Sep 2025", title: "E-book featured on Medium", where: "AI + Gemini for Web Developers", on: "LinkedIn", href: LI + "feed/update/urn:li:activity:7375709928671346688", alt: "Holding the AI + Gemini for Web Developers e-book" },
-  { img: "01", kind: "Speaker", when: "Mar 2025", title: "My first talk as a speaker", where: "TechNexus · Microsoft AI & Chai", on: "LinkedIn", href: LI + "feed/update/urn:li:activity:7306864289519128576", alt: "Presenting on stage at Microsoft Bengaluru" },
-  { img: "04", kind: "Speaker", when: "Mar 2025", title: "Speaker announcement", where: "Microsoft AI & Chai · TechNexus Community", on: "LinkedIn", href: LI + "posts/technexuscommunity_microsoftai-azureopenai-aiinnovation-activity-7302707221094666241-9zWP", alt: "TechNexus speaker poster for Microsoft AI and Chai" },
-  { img: "07", kind: "Meetup", when: "Sep 2024", title: "Impromptu tech session", where: "Talks, connections and tech inspiration", on: "X", href: "https://x.com/lassiecoder/status/1836049315778678872", alt: "Developers chatting at an informal meetup" },
-  { img: "05", kind: "Conference", when: "Sep 2024", title: "August, wrapped", where: "ServerlessDays Bengaluru with the speakers", on: "LinkedIn", href: LI + "posts/priyanka-s-b79401142_thats-a-wrap-for-serverlessdays-bengaluru-activity-7235948907954892802-3tpT", alt: "With speakers at ServerlessDays Bengaluru" },
-  { img: "12", kind: "Conference", when: "Sep 2024", title: "That's a wrap", where: "ServerlessDays Bengaluru · shared by Eric Johnson", on: "X", href: "https://x.com/edjgeek/status/1830168978603282712", alt: "ServerlessDays Bengaluru 2024 banner" },
-  { img: "03", kind: "Conference", when: "Aug 2024", title: "ServerlessDays Bengaluru", where: "A shout-out to the speakers", on: "LinkedIn", href: LI + "posts/priyanka-s-b79401142_serverlessdays-bangalore-techcommunity-activity-7235735531211345920-RoQg", alt: "Talks on stage at ServerlessDays Bengaluru" },
-  { img: "08", kind: "Conference", when: "Aug 2024", title: "A day with the OG crew", where: "ServerlessDays Bengaluru", on: "X", href: "https://x.com/lassiecoder/status/1829883911675183349", alt: "Group selfie with friends at ServerlessDays Bengaluru" },
-  { img: "09", kind: "Meetup", when: "Aug 2024", title: "GitTogether Bengaluru", where: "By GitHub", on: "LinkedIn", href: LI + "posts/priyanka-s-b79401142_gittogether-gittogetherbengaluru-opensource-activity-7233815879728123904-XVV9", alt: "Group photo at GitTogether Bengaluru" },
-  { img: "13", kind: "Meetup", when: "Aug 2024", title: "The Platform Meetup", where: "Kubernetes & DevOps · Bengaluru", on: "X", href: "https://x.com/lassiecoder/status/1823067516165308606", alt: "Polaroid-style photo from Loft Labs on a meetup t-shirt" },
-  { img: "14", kind: "Meetup", when: "Jul 2024", title: "GitTogether Bengaluru", where: "Open source community meetup", on: "LinkedIn", href: LI + "posts/priyanka-s-b79401142_gittogether-opensource-techcommunity-activity-7215039647247159296-g6qD", alt: "Group photo at a GitTogether meetup" },
-  { img: "06", kind: "Conference", when: "Jun 2024", title: "GitHub Constellation", where: "GitHub · Bengaluru", on: "LinkedIn", href: LI + "posts/priyanka-s-b79401142_githubconstellation-oss-developercommunity-activity-7206725289031196673-8D-l", alt: "Selfie in front of a packed GitHub Constellation hall" },
-  { img: "11", kind: "Conference", when: "Jun 2024", title: "Elevate Conference & Career Fair", where: "Girl Geek X · Virtual", on: "LinkedIn", href: LI + "posts/priyanka-s-b79401142_elevatevirtualconference-girlgeekx-networking-activity-7204481662913544193-aFAM", alt: "Elevate virtual conference streaming on a monitor" },
-  { img: "02", kind: "Meetup", when: "Feb 2024", title: "Keploy GitTogether", where: "Google, Bengaluru", on: "LinkedIn", href: LI + "posts/priyanka-s-b79401142_keploy-gittogether-opensourcecommunity-activity-7169236453577646080-YoXh", alt: "Google guest badge for the Keploy GitTogether" },
-  { img: "10", kind: "Meetup", when: "Feb 2024", title: "Favs from the meetup", where: "Shared by Aditya Oberai", on: "X", href: "https://x.com/adityaoberai1/status/1763221813625331791", alt: "Selfie with friends outside the venue after the meetup" },
-];
-
 /* =========================================================
    Helpers
    ========================================================= */
@@ -1077,13 +1052,12 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
     label = $(".insp-label", insp);
   const TARGETS = "a, button, [role=button], .acc-head, label, select";
   // Innermost wins: a link inside a Beyond Code card (incl. the Publication card's "View" label),
-  // a Community card's post links, then the Community card itself (its title link is stretched over it),
   // then any normal interactive element, then a Beyond Code card itself.
-  // The "Open to New Opportunities" status pill and the e-book bar opt out entirely.
+  // The e-book bar opts out entirely.
   const resolve = (el) =>
-    el?.closest?.(".pill.status, .promo") ? null :
-    el?.closest?.(".b-card .link-arrow, .ebook-cta, .xp-li, .ev-posts a") ||
-    el?.closest?.(".xp-head, .ev") ||
+    el?.closest?.(".promo") ? null :
+    el?.closest?.(".b-card .link-arrow, .ebook-cta, .xp-li") ||
+    el?.closest?.(".xp-head") ||
     el?.closest?.(TARGETS) ||
     el?.closest?.(".b-card") ||
     null;
@@ -1197,25 +1171,103 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
   );
 }
 
-// Community: the title link is stretched over the card (see .ev-title a::after); the post link sits above it.
-$("#events").innerHTML = COMMUNITY.map(
-  (e) => `<li class="ev reveal">
-    <div class="ev-img"${e.pos ? ` style="--pos: ${e.pos}"` : ""}><img src="assets/community-${e.img}.webp" alt="${esc(e.alt)}" loading="lazy" decoding="async" /></div>
-    <div class="ev-body">
-      <span class="ev-meta">${esc(e.kind)} · ${esc(e.when)}</span>
-      <h3 class="ev-title"><a href="${e.href}" target="_blank" rel="noopener">${esc(e.title)}</a></h3>
-      <span class="ev-where">${esc(e.where)}</span>
-      <span class="ev-posts"><a href="${e.href}" target="_blank" rel="noopener">${esc(e.on)} ↗</a></span>
-    </div>
-  </li>`,
-).join("");
-$("#eventsMore").addEventListener("click", (e) => {
-  const open = $("#events").classList.toggle("open");
-  e.currentTarget.setAttribute("aria-expanded", open);
-  e.currentTarget.firstChild.textContent = open ? "Show less " : "Show all posts ";
-  if (open) observeReveals(); // the cards that just appeared fade in like the rest
-  else $("#community").scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth" });
+/* Talks & events: the latest few from events/data.js (window.EVENTS, shared with the /events page),
+   laid out in a staggered row with a road weaving between them. */
+const TALK_TYPES = { speaking: "Speaker", hosting: "Host / MC", attending: "Attended" };
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const allEvents = (window.EVENTS || [])
+  .filter((e) => TALK_TYPES[e.type] && /^\d{4}-\d{2}/.test(e.date || ""))
+  .map((e, i) => ({ ...e, i }))
+  .sort((a, b) => b.date.localeCompare(a.date) || a.i - b.i);
+// Events marked `home: true` in events/data.js are the ones shown here. Any spots left over (or all four,
+// if none are marked) go to the newest MC/hosting gig, the newest talk, then the next most recent,
+// one per organiser so the row isn't two events from the same community.
+const pickedTalks = allEvents.filter((e) => e.home).slice(0, 4);
+const organiser = (e) => (e.event || e.title).toLowerCase();
+const fresh = (e) => !pickedTalks.includes(e) && !pickedTalks.some((p) => organiser(p) === organiser(e));
+["hosting", "speaking"].forEach((t) => {
+  const e = allEvents.find((x) => x.type === t && fresh(x));
+  if (e) pickedTalks.push(e);
 });
+for (const e of allEvents) if (pickedTalks.length < 4 && fresh(e)) pickedTalks.push(e);
+// Make sure one event attended is in the row too
+if (!pickedTalks.some((e) => e.type === "attending")) {
+  const e = allEvents.find((x) => x.type === "attending" && fresh(x));
+  if (e) pickedTalks.splice(Math.min(pickedTalks.length, 3), 1, e);
+}
+pickedTalks.sort((a, b) => b.date.localeCompare(a.date) || a.i - b.i);
+
+const talksTrack = $("#talksTrack");
+if (!pickedTalks.length) $("#talks").hidden = true;
+else {
+  $("#talksCount").textContent = `[${String(allEvents.length).padStart(2, "0")}]`;
+  const n = (t) => allEvents.filter((e) => e.type === t).length;
+  $("#talksSub").textContent = [
+    n("speaking") && `${n("speaking")} talk${n("speaking") > 1 ? "s" : ""}`,
+    n("hosting") && `${n("hosting")} hosted`,
+    n("attending") && `${n("attending")} attended`,
+  ].filter(Boolean).join(" · ");
+  const when = (d) => {
+    const [y, m, day] = d.split("-").map(Number);
+    return `${day ? day + " " : ""}${MON[m - 1]} ${y}`;
+  };
+  talksTrack.innerHTML =
+    `<svg class="talks-road" aria-hidden="true"><path class="tr-base"/><path class="tr-lane"/><g class="tr-pins"></g>
+      <circle class="tr-car" r="7"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"/></circle></svg>` +
+    pickedTalks
+      .map((e) => {
+        const im = e.images?.[0];
+        return `<a class="talk reveal ${e.type}" href="#/talks">
+          <div class="talk-img">${im ? `<img src="${esc(im.src)}" alt="${esc(im.alt || "")}" loading="lazy" decoding="async" style="object-position:${esc(im.pos || "center")}" />` : ""}</div>
+          <div class="talk-body">
+            <span class="talk-meta"><span class="talk-badge"><i></i>${esc(e.role || TALK_TYPES[e.type])}</span><time datetime="${esc(e.date)}">${esc(when(e.date))}</time></span>
+            <h3>${esc(e.title)}</h3>
+            <span class="talk-where">${esc([e.event, e.place].filter(Boolean).join(" · "))}</span>
+          </div>
+        </a>`;
+      })
+      .join("");
+
+  // The road: through a point just off each card (below the raised ones, above the lowered ones)
+  const road = $(".talks-road", talksTrack);
+  const buildTalksRoad = () => {
+    const cards = [...talksTrack.querySelectorAll(".talk")];
+    const W = talksTrack.clientWidth, H = talksTrack.clientHeight;
+    road.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    if (getComputedStyle(road).display === "none") return;
+    // offsetTop/Left: layout positions, unaffected by the cards' entrance and hover transforms
+    const pts = cards.map((c, k) => {
+      const x = c.offsetLeft + c.offsetWidth / 2, top = c.offsetTop, bottom = top + c.offsetHeight;
+      return k % 2 ? { x, y: top - 34, edge: top } : { x, y: bottom + 34, edge: bottom };
+    });
+    const mid = H / 2;
+    let d = `M-40,${mid}`, prev = { x: -40, y: mid };
+    [...pts, { x: W + 40, y: mid }].forEach((p) => {
+      const dx = p.x - prev.x;
+      d += ` C${prev.x + dx * 0.5},${prev.y} ${p.x - dx * 0.5},${p.y} ${p.x},${p.y}`;
+      prev = p;
+    });
+    road.querySelectorAll("path").forEach((p) => p.setAttribute("d", d));
+    road.style.setProperty("--len", Math.ceil($(".tr-base", road).getTotalLength()));
+    $(".tr-pins", road).innerHTML = pts
+      .map((p, k) => `<g class="tr-pin ${cards[k].classList[2] || ""}"><line x1="${p.x}" y1="${p.y}" x2="${p.x}" y2="${p.edge}"/><circle cx="${p.x}" cy="${p.y}" r="7"/></g>`)
+      .join("");
+    $("animateMotion", road).setAttribute("path", d);
+  };
+  buildTalksRoad();
+  addEventListener("resize", buildTalksRoad);
+  addEventListener("load", buildTalksRoad);
+  document.fonts?.ready.then(buildTalksRoad);
+  // Draw the road once the cards have come in
+  new IntersectionObserver(
+    ([en], obs) => {
+      if (!en.isIntersecting) return;
+      talksTrack.classList.add("drawn");
+      obs.disconnect();
+    },
+    { rootMargin: "0px 0px -20% 0px" },
+  ).observe(talksTrack);
+}
 
 // Speaking card: the whole card opens the LinkedIn post; "View slides" stays its own link
 document.querySelectorAll(".b-card[data-href]").forEach((card) =>
@@ -1367,7 +1419,22 @@ $("#copyEmail").addEventListener("click", async (e) => {
 const GH_USER = "lassiecoder";
 const OSS_HIDE = ["aditya579/medfetch"]; // 2018 file uploads to a friend's college project, not contributions
 const OSS_ON_HOME = 5;
-const OSS_QUERY = `author:${GH_USER} type:pr -user:${GH_USER} ${OSS_HIDE.map((r) => `-repo:${r}`).join(" ")}`;
+/* Visitors see merged pull requests only. The owner view also lists open and draft ones: open the site once
+   with ?me and this browser remembers it (localStorage); ?me=off turns it off again.
+   This only changes what the page lists, it isn't access control: the PRs are public on GitHub. */
+const OSS_OWNER = (() => {
+  try {
+    const me = new URLSearchParams(location.search).get("me");
+    if (me === "off") localStorage.removeItem("oss-owner");
+    else if (me !== null) localStorage.setItem("oss-owner", "1");
+    if (me !== null) history.replaceState(null, "", location.pathname + location.hash); // tidy the URL
+    return localStorage.getItem("oss-owner") === "1";
+  } catch {
+    return false;
+  }
+})();
+const OSS_SHOWN = OSS_OWNER ? ["merged", "open", "draft"] : ["merged"];
+const OSS_QUERY = `author:${GH_USER} type:pr ${OSS_OWNER ? "" : "is:merged "}-user:${GH_USER} ${OSS_HIDE.map((r) => `-repo:${r}`).join(" ")}`;
 const GH_SEARCH = `https://github.com/search?q=${encodeURIComponent(OSS_QUERY)}&type=pullrequests&s=created&o=desc`;
 
 async function gh(path, accept = "application/vnd.github+json") {
@@ -1414,6 +1481,7 @@ function loadPRs() {
           const [owner, name] = i.repository_url.split("/repos/")[1].split("/");
           return { owner, name, repo: `${owner}/${name}`, number: i.number, title: i.title, state: prState(i), created: i.created_at };
         })
+        .filter((p) => OSS_SHOWN.includes(p.state)) // visitors: merged only; owner view: merged, open and draft
         .sort((a, b) => b.created.localeCompare(a.created)), // latest first
     )
     .then((prs) => {
@@ -1449,7 +1517,7 @@ function renderOssHome() {
     (prs) => {
       ossList.innerHTML = prs.length
         ? prs.slice(0, OSS_ON_HOME).map(prRowHTML).join("")
-        : `<li class="pr-empty">No pull requests yet.</li>`;
+        : `<li class="pr-empty">No merged pull requests yet.</li>`;
       observeReveals();
       ossEvent("loaded", { view: "home", count: prs.length });
     },
@@ -1476,25 +1544,25 @@ function renderOssPage() {
   loadPRs().then(
     (prs) => {
       if (location.hash !== want) return;
-      const merged = prs.filter((p) => p.state === "merged").length;
       const repos = [...new Set(prs.map((p) => p.repo))];
+      const merged = prs.filter((p) => p.state === "merged").length;
       body.innerHTML = `
     <div class="detail-hero">
       <div>
-        <div class="tags"><span>Open Source</span><span>Live from GitHub</span></div>
-        <h1>Open source contributions<small>/${prs.length} pull requests</small></h1>
+        <div class="tags"><span>Open Source</span><span>Live from GitHub</span>${OSS_OWNER ? `<span class="owner-tag">Owner view · open PRs are only shown to you</span>` : ""}</div>
+        <h1>Open source contributions<small>/${OSS_OWNER ? `${prs.length} pull requests` : `${prs.length} merged pull requests`}</small></h1>
         <p>Fixes, features and docs I've contributed to projects I use, latest first. Open one to see why it was needed, how I fixed it and who merged it.</p>
         <div class="detail-actions">
           <a class="btn btn-dark" href="${GH_SEARCH}" target="_blank" rel="noopener">View on GitHub <span class="arrow">↗</span></a>
         </div>
       </div>
       <div class="detail-meta">
-        <div><small>Merged</small><span>${merged} of ${prs.length}</span></div>
+        <div><small>Merged</small><span>${OSS_OWNER ? `${merged} of ${prs.length}` : `${merged} pull request${merged === 1 ? "" : "s"}`}</span></div>
         <div><small>Repositories</small><span>${repos.map(esc).join(", ") || "None yet"}</span></div>
         ${prs.length ? `<div><small>Latest</small><span>${fmtDate(prs[0].created)}</span></div>` : ""}
       </div>
     </div>
-    <ol class="pr-list">${prs.map(prRowHTML).join("") || `<li class="pr-empty">No pull requests yet.</li>`}</ol>`;
+    <ol class="pr-list">${prs.map(prRowHTML).join("") || `<li class="pr-empty">No merged pull requests yet.</li>`}</ol>`;
       observeReveals();
       ossEvent("loaded", { view: "list", count: prs.length });
     },
@@ -1581,7 +1649,7 @@ function renderPR(owner, name, n) {
 }
 
 /* =========================================================
-   Detail views (hash routing): #/work/<slug>, #/open-source, #/open-source/<owner>/<repo>/<number>
+   Detail views (hash routing): #/work/<slug>, #/open-source, #/open-source/<owner>/<repo>/<number>, #/talks
    ========================================================= */
 const detail = $("#detail");
 let lastScroll = 0;
@@ -1620,6 +1688,35 @@ function renderDetail(p) {
   initSlideshows($("#detailBody"));
 }
 
+// #/talks: every talk, MC gig and event attended, on the road timeline (events/timeline.js)
+let closeTimeline = null;
+function renderTalksPage() {
+  closeTimeline?.();
+  const all = window.Timeline ? Timeline.events() : [];
+  const n = (t) => all.filter((e) => e.type === t).length;
+  const places = new Set(all.map((e) => (e.place || "").split(",").pop().trim()).filter(Boolean));
+  $("#detailBody").innerHTML = `
+    <div class="detail-hero">
+      <div>
+        <div class="tags"><span>Speaking</span><span>Hosting &amp; MC</span><span>Community</span></div>
+        <h1>Talks &amp; events<small>/${all.length} events</small></h1>
+        <p>Where I speak, host and show up for the developer community: talks, MC gigs, conferences and the meetups that keep me learning. Open a photo to see more from the room.</p>
+        <div class="detail-actions">
+          <a class="btn btn-dark" href="mailto:lassiecoder@gmail.com?subject=Speaking%20%2F%20hosting%20invitation">Invite me to speak <span class="arrow">↗</span></a>
+          <a class="btn btn-light" href="https://forms.gle/MLcypaSbFCefBdza7" target="_blank" rel="noopener">Collaboration form <span class="arrow">↗</span></a>
+        </div>
+      </div>
+      <div class="detail-meta">
+        <div><small>Talks</small><span>${n("speaking")}</span></div>
+        <div><small>Hosted &amp; MC'd</small><span>${n("hosting")}</span></div>
+        <div><small>Attended</small><span>${n("attending")}</span></div>
+        ${places.size ? `<div><small>Where</small><span>${[...places].map(esc).join(", ")}</span></div>` : ""}
+      </div>
+    </div>
+    <div id="talksTimeline"></div>`;
+  if (window.Timeline) closeTimeline = Timeline.mount($("#talksTimeline"));
+}
+
 function openView(title, back, render) {
   if (!document.body.classList.contains("viewing")) lastScroll = scrollY;
   $("#backBtn").setAttribute("href", back);
@@ -1631,12 +1728,14 @@ function openView(title, back, render) {
 }
 
 function route() {
+  if (closeTimeline && location.hash !== "#/talks") (closeTimeline(), (closeTimeline = null));
   const m = location.hash.match(/^#\/work\/([\w-]+)/);
   const p = m && PROJECTS.find((x) => x.slug === m[1]);
   const pr = location.hash.match(/^#\/open-source\/([\w.-]+)\/([\w.-]+)\/(\d+)$/);
   if (p) openView(p.title, "#work", () => renderDetail(p));
   else if (pr) openView(`${pr[1]}/${pr[2]} #${pr[3]}`, "#/open-source", () => renderPR(pr[1], pr[2], +pr[3]));
   else if (location.hash === "#/open-source") openView("Open source contributions", "#open-source", renderOssPage);
+  else if (location.hash === "#/talks") openView("Talks & events", "#talks", renderTalksPage);
   else if (document.body.classList.contains("viewing")) {
     document.body.classList.remove("viewing");
     detail.hidden = true;

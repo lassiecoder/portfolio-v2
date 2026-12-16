@@ -1419,7 +1419,22 @@ $("#copyEmail").addEventListener("click", async (e) => {
 const GH_USER = "lassiecoder";
 const OSS_HIDE = ["aditya579/medfetch"]; // 2018 file uploads to a friend's college project, not contributions
 const OSS_ON_HOME = 5;
-const OSS_QUERY = `author:${GH_USER} type:pr -user:${GH_USER} ${OSS_HIDE.map((r) => `-repo:${r}`).join(" ")}`;
+/* Visitors see merged pull requests only. The owner view also lists open and draft ones: open the site once
+   with ?me and this browser remembers it (localStorage); ?me=off turns it off again.
+   This only changes what the page lists, it isn't access control: the PRs are public on GitHub. */
+const OSS_OWNER = (() => {
+  try {
+    const me = new URLSearchParams(location.search).get("me");
+    if (me === "off") localStorage.removeItem("oss-owner");
+    else if (me !== null) localStorage.setItem("oss-owner", "1");
+    if (me !== null) history.replaceState(null, "", location.pathname + location.hash); // tidy the URL
+    return localStorage.getItem("oss-owner") === "1";
+  } catch {
+    return false;
+  }
+})();
+const OSS_SHOWN = OSS_OWNER ? ["merged", "open", "draft"] : ["merged"];
+const OSS_QUERY = `author:${GH_USER} type:pr ${OSS_OWNER ? "" : "is:merged "}-user:${GH_USER} ${OSS_HIDE.map((r) => `-repo:${r}`).join(" ")}`;
 const GH_SEARCH = `https://github.com/search?q=${encodeURIComponent(OSS_QUERY)}&type=pullrequests&s=created&o=desc`;
 
 async function gh(path, accept = "application/vnd.github+json") {
@@ -1466,6 +1481,7 @@ function loadPRs() {
           const [owner, name] = i.repository_url.split("/repos/")[1].split("/");
           return { owner, name, repo: `${owner}/${name}`, number: i.number, title: i.title, state: prState(i), created: i.created_at };
         })
+        .filter((p) => OSS_SHOWN.includes(p.state)) // visitors: merged only; owner view: merged, open and draft
         .sort((a, b) => b.created.localeCompare(a.created)), // latest first
     )
     .then((prs) => {
@@ -1501,7 +1517,7 @@ function renderOssHome() {
     (prs) => {
       ossList.innerHTML = prs.length
         ? prs.slice(0, OSS_ON_HOME).map(prRowHTML).join("")
-        : `<li class="pr-empty">No pull requests yet.</li>`;
+        : `<li class="pr-empty">No merged pull requests yet.</li>`;
       observeReveals();
       ossEvent("loaded", { view: "home", count: prs.length });
     },
@@ -1528,25 +1544,25 @@ function renderOssPage() {
   loadPRs().then(
     (prs) => {
       if (location.hash !== want) return;
-      const merged = prs.filter((p) => p.state === "merged").length;
       const repos = [...new Set(prs.map((p) => p.repo))];
+      const merged = prs.filter((p) => p.state === "merged").length;
       body.innerHTML = `
     <div class="detail-hero">
       <div>
-        <div class="tags"><span>Open Source</span><span>Live from GitHub</span></div>
-        <h1>Open source contributions<small>/${prs.length} pull requests</small></h1>
+        <div class="tags"><span>Open Source</span><span>Live from GitHub</span>${OSS_OWNER ? `<span class="owner-tag">Owner view · open PRs are only shown to you</span>` : ""}</div>
+        <h1>Open source contributions<small>/${OSS_OWNER ? `${prs.length} pull requests` : `${prs.length} merged pull requests`}</small></h1>
         <p>Fixes, features and docs I've contributed to projects I use, latest first. Open one to see why it was needed, how I fixed it and who merged it.</p>
         <div class="detail-actions">
           <a class="btn btn-dark" href="${GH_SEARCH}" target="_blank" rel="noopener">View on GitHub <span class="arrow">↗</span></a>
         </div>
       </div>
       <div class="detail-meta">
-        <div><small>Merged</small><span>${merged} of ${prs.length}</span></div>
+        <div><small>Merged</small><span>${OSS_OWNER ? `${merged} of ${prs.length}` : `${merged} pull request${merged === 1 ? "" : "s"}`}</span></div>
         <div><small>Repositories</small><span>${repos.map(esc).join(", ") || "None yet"}</span></div>
         ${prs.length ? `<div><small>Latest</small><span>${fmtDate(prs[0].created)}</span></div>` : ""}
       </div>
     </div>
-    <ol class="pr-list">${prs.map(prRowHTML).join("") || `<li class="pr-empty">No pull requests yet.</li>`}</ol>`;
+    <ol class="pr-list">${prs.map(prRowHTML).join("") || `<li class="pr-empty">No merged pull requests yet.</li>`}</ol>`;
       observeReveals();
       ossEvent("loaded", { view: "list", count: prs.length });
     },

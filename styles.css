@@ -669,6 +669,8 @@ body.viewing #home { display: none; }
 .pr-empty { padding: 26px 6px; color: var(--ink-2); border-bottom: 1px solid var(--line); }
 .pr-empty .link-arrow { margin-left: 6px; }
 .oss-more { display: flex; justify-content: center; margin-top: 32px; }
+/* Owner view (see OSS_OWNER in main.js): flags that open PRs are listed for the owner only */
+.detail-hero .tags span.owner-tag { background: color-mix(in srgb, var(--green) 16%, var(--paper)); color: var(--ink); }
 .oss-more .btn:hover .arrow { transform: translateX(3px); }
 .pr-row.reveal:not(.in) { transform: translateX(-48px); }
 

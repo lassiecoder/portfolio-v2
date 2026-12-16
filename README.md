@@ -30,7 +30,7 @@ Four stats that rise in one after another as they scroll into view, with the num
 
 ### Open source
 
-Pull requests I've contributed to other projects (Expo, Expo Agent CLI, React Native Directory), loaded live from the GitHub API, latest first. The home section shows the latest five. `#/open-source` lists all of them, and each PR has its own page (`#/open-source/<owner>/<repo>/<number>`): status, who merged it and when, commits, files and +/− counts, the full description (why and how) and the files changed. Responses are cached in `sessionStorage` for 15 minutes, which keeps visitors well within GitHub's unauthenticated rate limit.
+Merged pull requests I've contributed to other projects (Expo, Expo Agent CLI, React Native Directory), loaded live from the GitHub API, latest first. The home section shows the latest five. `#/open-source` lists all of them, and each PR has its own page (`#/open-source/<owner>/<repo>/<number>`): status, who merged it and when, commits, files and +/− counts, the full description (why and how) and the files changed. Visitors only see merged PRs; open `/?me` once in your own browser to also list your open and draft ones (`/?me=off` to stop). Responses are cached in `sessionStorage` for 15 minutes, which keeps visitors well within GitHub's unauthenticated rate limit.
 
 ### Selected work
 
